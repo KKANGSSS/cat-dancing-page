@@ -1,0 +1,66 @@
+@keyframes cat-dance {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  15%  { transform: translateY(-18px) rotate(-8deg) scale(1.05); }
+  30%  { transform: translateY(0) rotate(0deg) scale(1); }
+  45%  { transform: translateY(-10px) rotate(8deg) scale(0.97); }
+  60%  { transform: translateY(0) rotate(0deg) scale(1); }
+  75%  { transform: translateY(-24px) rotate(-4deg) scale(1.08); }
+  90%  { transform: translateY(0) rotate(4deg) scale(1); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(25deg); }
+}
+
+@keyframes paw-wave-left {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(-20deg) translateY(-6px); }
+}
+
+@keyframes paw-wave-right {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(20deg) translateY(-6px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 20px 40px rgba(245, 166, 35, 0.25); }
+  50%      { box-shadow: 0 30px 60px rgba(245, 166, 35, 0.5); }
+}
+
+.dancing-cat-wrapper {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.dancing-cat-wrapper.playing .cat-figure {
+  animation: cat-dance 1.4s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+.dancing-cat-wrapper.playing .cat-tail {
+  animation: tail-wag 0.7s ease-in-out infinite;
+  transform-origin: 150px 165px;
+}
+
+.dancing-cat-wrapper.playing .cat-paw-left {
+  animation: paw-wave-left 0.7s ease-in-out infinite;
+  transform-origin: 75px 180px;
+}
+
+.dancing-cat-wrapper.playing .cat-paw-right {
+  animation: paw-wave-right 0.7s ease-in-out infinite;
+  transform-origin: 125px 180px;
+}
+
+.dancing-cat-wrapper.playing .stage {
+  animation: glow-pulse 1.4s ease-in-out infinite;
+}
+
+.cat-figure,
+.cat-tail,
+.cat-paw-left,
+.cat-paw-right {
+  transition: transform 0.3s ease-out;
+}
